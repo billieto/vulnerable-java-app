@@ -35,7 +35,8 @@ public class VulnerableApplication {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
-                        .allowedOrigins("*") // Allows any origin
+                        .allowedOrigins("https://dit.uop.gr", "https://dit.uop.gr:13133",
+                                "https://studentconf.dit.uop.gr") // Allows certain origin
                         .allowedMethods("*") // Allows all HTTP methods
                         .allowedHeaders("*") // Allows all headers
                         .allowCredentials(true); // Dangerous with wildcard origin
