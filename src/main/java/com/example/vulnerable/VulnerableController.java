@@ -130,6 +130,7 @@ public class VulnerableController {
     public Map<String, Object> executeCommand(@RequestParam String cmd) {
         Map<String, Object> response = new HashMap<>();
 
+        Process process = null;
         try {
             // Fix: Allow only certain commands to be run.
             // The most optimal way is to have a config file with the commands allowed and
@@ -141,7 +142,7 @@ public class VulnerableController {
             }
 
             // TODO: Alla3e to se ProcessBuilder
-            Process process = Runtime.getRuntime().exec(cmd);
+            process = Runtime.getRuntime().exec(cmd);
 
             BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
             StringBuilder output = new StringBuilder();
@@ -153,6 +154,12 @@ public class VulnerableController {
 
             response.put("success", true);
             response.put("output", output.toString());
+        } catch (InterruptedException ie) {
+            response.put("error", ie.getMessage());
+            if (process != null) {
+                process.destroyForcibly();
+            }
+            Thread.currentThread().interrupt();
         } catch (Exception e) {
             response.put("error", e.getMessage());
         }
