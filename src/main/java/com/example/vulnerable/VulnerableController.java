@@ -1,5 +1,6 @@
 package com.example.vulnerable;
 
+import com.example.DatabaseConnectionException;
 import com.example.MyFilteringInputStream;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -429,12 +430,14 @@ public class VulnerableController {
     public Map<String, Object> errorTest() {
         Map<String, Object> response = new HashMap<>();
         try {
-            throw new Exception("Database connection failed: jdbc:mysql://admin:password@localhost:3306/mydb");
-        } catch (Exception e) {
-            // Vulnerable: Exposes sensitive information in error message
-            response.put("error", e.getMessage());
-
-            response.put("stackTrace", Arrays.toString(e.getStackTrace()));
+            // Fix: made a custom run time exception for connection failure.
+            throw new DatabaseConnectionException(
+                    "Database connection failed: jdbc:mysql://admin:password@localhost:3306/mydb");
+        } catch (DatabaseConnectionException dbe) {
+            // Fix: printing the error in our new logger.
+            LOGGER.error("Error: {}", dbe.getMessage());
+            LOGGER.error("Stack trace: {}", dbe.getStackTrace());
+            response.put("error", "Couldn't connect to the Database, connection failed.");
         }
         return response;
     }
