@@ -2,9 +2,7 @@ package com.example.vulnerable;
 
 import com.example.DatabaseConnectionException;
 import com.example.MyFilteringInputStream;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
-import org.apache.camel.component.extension.verifier.IllegalOptionException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.MediaType;
@@ -15,19 +13,14 @@ import org.springframework.web.util.HtmlUtils;
 import org.w3c.dom.Document;
 import org.yaml.snakeyaml.Yaml;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.*;
 import java.net.HttpURLConnection;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.security.MessageDigest;
-import java.sql.*;
 import java.util.*;
 
 /**

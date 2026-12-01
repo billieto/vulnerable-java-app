@@ -39,3 +39,5 @@ uploads/*
 # NOTE: application.properties is normally ignored, but for this vulnerable app
 # we intentionally commit it to demonstrate exposed secrets
 # In real applications, NEVER commit secrets!
+
+.sonar/
