@@ -4,6 +4,8 @@ import com.example.MyFilteringInputStream;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.apache.camel.component.extension.verifier.IllegalOptionException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.MediaType;
 import org.springframework.http.MediaTypeFactory;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
@@ -48,6 +50,8 @@ public class VulnerableController {
     private static final Set<String> ALLOWED_MIME_TYPES = Set.of(MediaType.IMAGE_GIF_VALUE, MediaType.IMAGE_JPEG_VALUE,
             MediaType.IMAGE_PNG_VALUE, MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_PDF_VALUE,
             MediaType.APPLICATION_XML_VALUE);
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(VulnerableController.class);
 
     static {
         Map<String, Object> admin = new HashMap<>();
@@ -106,7 +110,8 @@ public class VulnerableController {
 
         // Vulnerable: Direct string concatenation simulating SQL injection
         String query = "SELECT * FROM users WHERE username = '" + username + "' AND password = '" + password + "'";
-        System.out.println("Query: " + query); // This would be vulnerable in real SQL
+        // Fix: made a logger and showing the query in it instead of System.out
+        LOGGER.debug("Query: {}", query);
 
         Map<String, Object> response = new HashMap<>();
         for (Map<String, Object> user : users) {
@@ -414,7 +419,7 @@ public class VulnerableController {
             }
             response.sendRedirect(url);
         } catch (SecurityException se) {
-            System.out.println(se.getMessage());
+            LOGGER.error(se.getMessage());
             response.sendRedirect("/index");
         }
     }
@@ -428,6 +433,7 @@ public class VulnerableController {
         } catch (Exception e) {
             // Vulnerable: Exposes sensitive information in error message
             response.put("error", e.getMessage());
+
             response.put("stackTrace", Arrays.toString(e.getStackTrace()));
         }
         return response;
