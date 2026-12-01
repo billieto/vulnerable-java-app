@@ -294,8 +294,12 @@ public class VulnerableController {
             ObjectInputStream ois = new MyFilteringInputStream(bis);
             Object obj = ois.readObject();
             ois.close();
+            if (obj != null) {
+                response.put("result", obj.toString());
+            } else {
+                response.put("error", "Couldn't read the Object.");
+            }
 
-            response.put("result", obj.toString());
         } catch (Exception e) {
             response.put("error", e.getMessage());
         }
